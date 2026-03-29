@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.markdown-body {
+  line-height: 1.7;
+  color: #0f172a;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.markdown-body h1 {
+  font-size: 1.875rem;
+}
+
+.markdown-body h2 {
+  font-size: 1.5rem;
+}
+
+.markdown-body h3 {
+  font-size: 1.25rem;
+}
+
+.markdown-body p,
+.markdown-body ul,
+.markdown-body ol,
+.markdown-body pre {
+  margin-bottom: 1rem;
+}
+
+.markdown-body table {
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.markdown-body th {
+  background: #e2e8f0;
+  font-weight: 600;
+}
+
+.markdown-body img {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  display: block;
+  height: auto;
+  margin: 1rem 0;
+  max-width: 100%;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 1.5rem;
+}
+
+.markdown-body ul {
+  list-style: disc;
+}
+
+.markdown-body ol {
+  list-style: decimal;
+}
+
+.markdown-body code {
+  font-family: var(--font-geist-mono), monospace;
+  background: #e2e8f0;
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.3rem;
+}
+
+.markdown-body pre {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+.markdown-body pre.code-block {
+  position: relative;
+}
+
+.markdown-body pre.code-block[data-language] {
+  padding-top: 1.8rem;
+}
+
+.markdown-body pre.code-block[data-language]::before {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  color: #cbd5e1;
+  content: attr(data-language);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  padding: 0.15rem 0.55rem;
+  position: absolute;
+  right: 0.65rem;
+  text-transform: lowercase;
+  top: 0.45rem;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.markdown-body a {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.math-inline {
+  white-space: nowrap;
+}
+
+.math-block {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+}
+
+.toc-panel {
+  align-self: start;
+  background: #ffffff;
+  border: 1px solid #dbe3ee;
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .toc-panel {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.toc-panel h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.doc-search {
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.doc-search label {
+  color: #1e293b;
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.doc-search input {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font-size: 0.88rem;
+  padding: 0.45rem 0.65rem;
+  width: 100%;
+}
+
+.doc-search input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  outline: none;
+}
+
+.doc-search-hint,
+.doc-search-empty {
+  color: #64748b;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.doc-search-results {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding-left: 0;
+}
+
+.doc-search-results li {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  margin-bottom: 0.55rem;
+  padding: 0.5rem 0.55rem;
+}
+
+.doc-search-results a {
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.doc-search-results a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.doc-search-results small {
+  color: #64748b;
+  display: block;
+  font-size: 0.72rem;
+  margin-top: 0.16rem;
+}
+
+.doc-search-results p {
+  color: #475569;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  margin-top: 0.32rem;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+.toc-list li {
+  margin-bottom: 0.35rem;
+}
+
+.toc-list ul {
+  margin-top: 0.35rem;
+  padding-left: 0.95rem;
+}
+
+.toc-list a {
+  color: #334155;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.toc-list a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
